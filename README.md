@@ -61,3 +61,20 @@ Candanedo, L. (2017). _Appliances Energy Prediction_ [Dataset]. UCI Machine Lear
 ## License and authorship
 
 Original source code is MIT-licensed (see LICENSE); the UCI dataset retains CC BY 4.0. Aggregate chart and metrics are derived from the attributed dataset and are not a redistribution of raw records. This portfolio project was developed with substantial AI assistance; results are benchmark measurements, not an operational fault detector, validated safety system, or field accuracy claim.
+
+### Offline aggregate report audit
+
+Run `python audit_metrics.py` (standard library only). The tool reconstructs
+confusion counts from the frozen report's per-type point recalls and event
+lengths, checks event and point totals, split boundaries and durations, and
+reconciles derived precision, recall, F1 and false-alert normalization.
+Use `--report path/to/metrics.json` to audit another report following the same
+frozen protocol. It does not read sensor data, deserialize models, change
+thresholds, overwrite artifacts, authenticate reports, or independently
+recompute average precision or observed detection delays.
+
+For example, on the existing synthetic-intervention test aggregate, cross-sensor
+HGB detected 367 positive points vs MAD's 217, but emitted 994 provisional
+negative-point alerts vs 268. HGB detected 35 of 48 events vs MAD's 36. These
+counts explain why the higher average precision does not establish deployment
+readiness or real-fault maintenance effectiveness. No thresholds were changed.
